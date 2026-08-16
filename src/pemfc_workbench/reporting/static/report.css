@@ -1,0 +1,55 @@
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+}
+
+:root {
+  --navy: #123047;
+  --blue: #21618c;
+  --pale: #edf4f7;
+  --ink: #18242d;
+  --muted: #56636c;
+  --line: #b8c6cf;
+  --warning: #fff2cc;
+  --pass: #dff2e4;
+  --investigate: #f8d7da;
+}
+
+* { box-sizing: border-box; }
+body {
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.38;
+  margin: 0;
+}
+h1, h2, h3 { color: var(--navy); page-break-after: avoid; }
+h1 { font-size: 25pt; margin: 0 0 8mm; }
+h2 { border-bottom: 1px solid var(--line); font-size: 15pt; margin-top: 9mm; padding-bottom: 2mm; }
+h3 { font-size: 11pt; }
+p { margin: 2.5mm 0; }
+.cover { min-height: 250mm; padding-top: 20mm; page-break-after: always; }
+.subtitle { color: var(--blue); font-size: 17pt; font-weight: 600; max-width: 150mm; }
+.badge { background: var(--navy); color: white; display: inline-block; font-weight: 700; margin: 8mm 0; padding: 3mm 5mm; }
+.disclaimer, .notice, .no-verdict { border-left: 4px solid var(--blue); background: var(--pale); padding: 4mm; }
+.no-verdict { background: var(--warning); border-color: #9b6b00; font-size: 13pt; font-weight: 700; }
+.tolerance-disclaimer { background: var(--warning); border: 2px solid #9b6b00; font-size: 10pt; padding: 4mm; }
+.verdict { font-weight: 700; text-align: center; vertical-align: middle; }
+.verdict-pass { background: var(--pass); color: #155724; }
+.verdict-warning { background: var(--warning); color: #6f4e00; }
+.verdict-investigate { background: var(--investigate); color: #721c24; }
+.classification-detail { font-size: 7.7pt; }
+.sensitivity-matrix th, .sensitivity-matrix td { text-align: center; }
+table { border-collapse: collapse; margin: 4mm 0; width: 100%; }
+thead { display: table-header-group; }
+th, td { border: 1px solid var(--line); padding: 1.8mm; text-align: left; vertical-align: top; }
+th { background: var(--pale); }
+tr { page-break-inside: avoid; }
+.number { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.figure { page-break-inside: avoid; margin: 5mm auto; text-align: center; }
+.figure img { max-height: 225mm; max-width: 100%; }
+.small { color: var(--muted); font-size: 8pt; }
+.page-break { page-break-before: always; }
+code, pre { font-family: Consolas, monospace; }
+pre { background: #f5f7f8; border: 1px solid var(--line); overflow-wrap: anywhere; padding: 3mm; white-space: pre-wrap; }
+ul { margin-top: 2mm; }

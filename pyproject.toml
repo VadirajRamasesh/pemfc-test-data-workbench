@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pemfc-test-data-workbench"
+version = "0.1.0"
+description = "Public-data engineering demonstrator for reproducible PEMFC polarization analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Vadiraja Ramasesh" }]
+dependencies = [
+  "Jinja2>=3.1,<4",
+  "matplotlib>=3.9,<4",
+  "numpy>=2.0,<3",
+  "openpyxl>=3.1,<4",
+  "PyYAML>=6.0,<7",
+  "scipy>=1.14,<2",
+]
+
+[project.urls]
+"Author profile" = "https://github.com/VadirajRamasesh"
+
+[project.optional-dependencies]
+report = ["playwright>=1.54,<2"]
+dev = [
+  "playwright>=1.54,<2",
+  "pypdf>=5,<7",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+pemfc-workbench = "pemfc_workbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pemfc_workbench = ["reporting/templates/*.j2", "reporting/static/*.css"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "canonical: requires the locally available canonical DOI archive",
+  "pdf: requires the pinned Playwright Chromium runtime",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

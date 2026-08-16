@@ -1,0 +1,440 @@
+{
+  "acquisition_method": "automated_canonical_doi_download",
+  "archive": {
+    "fc1_file_members": 42,
+    "filename": "FC1_FC2_Excel.zip",
+    "sha256": "DE09222C60674B9625D2EB45B0BDEC4B890E9C1D98645CF4501CA8D3BC29D992",
+    "size_bytes": 47725228,
+    "total_file_members": 76
+  },
+  "canonical_doi": "10.25666/DATAUBFC-2021-07-19",
+  "canonical_landing_url": "https://doi.org/10.25666/DATAUBFC-2021-07-19",
+  "canonical_polarization_audit": [
+    {
+      "characterization_h": 0,
+      "filename": "FC1_Pola_T000.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00254,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 5023,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 2.1740301951449412e-16
+    },
+    {
+      "characterization_h": 48,
+      "filename": "FC1_Pola_T048.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00249,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 5018,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 1.9850380583772229e-16
+    },
+    {
+      "characterization_h": 185,
+      "filename": "FC1_Pola_T185.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00317,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 5016,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 2.0362942237941467e-16
+    },
+    {
+      "characterization_h": 348,
+      "filename": "FC1_Pola_T348.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00298,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 6038,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 2.2329493890440377e-16
+    },
+    {
+      "characterization_h": 515,
+      "filename": "FC1_Pola_T515.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00215,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 5705,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 2.120418944139475e-16
+    },
+    {
+      "characterization_h": 658,
+      "filename": "FC1_Pola_T658.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00249,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 6576,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 1.6747889909187276e-16
+    },
+    {
+      "characterization_h": 823,
+      "filename": "FC1_Pola_T823.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00293,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 6328,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 1.9895589600583558e-16
+    },
+    {
+      "characterization_h": 991,
+      "filename": "FC1_Pola_T991.xlsx",
+      "headers": [
+        "U1 (V)",
+        "U2 (V)",
+        "U3 (V)",
+        "U4 (V)",
+        "U5 (V)",
+        "Ustack (V)",
+        "I (A)",
+        "J (A/cmｲ)"
+      ],
+      "j_max_A_per_cm2": 1.00249,
+      "j_min_A_per_cm2": 0.00025,
+      "parsed_data_rows": 6745,
+      "raw_direction": "descending",
+      "stack_sum_abs_error_max_V": 8.881784197001252e-16,
+      "stack_sum_abs_error_mean_V": 1.9350306712369666e-16
+    }
+  ],
+  "fc1_inventory": {
+    "ageing_files": 3,
+    "eis_files": 31,
+    "polarization_files": 8
+  },
+  "generated_at_utc": "2026-08-11T19:42:22.769271+00:00",
+  "members": [
+    {
+      "crc32": "3825B7B8",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Ageing_part1.xlsx",
+      "sha256": "AB2DE3122410957A9BBF277D8A04539E07CB7C28B4B81D1F3D90F69C4096D9AD",
+      "size_bytes": 13250950
+    },
+    {
+      "crc32": "3C4AB03C",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Ageing_part2.xlsx",
+      "sha256": "6F90F67BB9BE1863313D7BC7E24F06F4D90406DB1A827482BBA62AAFEF1144FD",
+      "size_bytes": 13462667
+    },
+    {
+      "crc32": "6DBAAE99",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Ageing_part3.xlsx",
+      "sha256": "CB643EADB630D76BCB6BFE3942CD81CF0B410D1D4E624750DF77DBB3F6D22531",
+      "size_bytes": 2587659
+    },
+    {
+      "crc32": "E565DAF0",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T000.xlsx",
+      "sha256": "BDB2FD704D7A03DBADBC3098F2136AC950DEC2D86161F3AC665FB522E247A9C1",
+      "size_bytes": 13949
+    },
+    {
+      "crc32": "C54D3C94",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T048.xlsx",
+      "sha256": "507553EAD2239B8CCDC2E3F5D1BCB6B40BFFE11990C35114F9C6B241F5DB1F51",
+      "size_bytes": 13931
+    },
+    {
+      "crc32": "E9B81E89",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T185.xlsx",
+      "sha256": "3738816ABECA829D47E3834EF80F7B9911AC4A3E6D2320F633D811DB7BA0DE65",
+      "size_bytes": 13958
+    },
+    {
+      "crc32": "4BEB8705",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T348.xlsx",
+      "sha256": "4752789A50ABB8FB1812B90525CFD7C67B00090BB56FCA08776EB90F785B1324",
+      "size_bytes": 13996
+    },
+    {
+      "crc32": "B5B98FCE",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T515.xlsx",
+      "sha256": "0A53D409140FAF12D07B9DA8FD36FE983F8DACC50A1FF97A85AF063B01FCD6CB",
+      "size_bytes": 13928
+    },
+    {
+      "crc32": "BED30149",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T658.xlsx",
+      "sha256": "57A084743CFD331A04EAB8FBE8ABCFB07D42C4639BE55530489BE4CFB013328D",
+      "size_bytes": 13927
+    },
+    {
+      "crc32": "3F7E50C5",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T823.xlsx",
+      "sha256": "FE21B688781832042A6FE860A75EBA75CD84CE72266E9F96881969ED21B806B7",
+      "size_bytes": 13918
+    },
+    {
+      "crc32": "99607863",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS20A_postpola_T991.xlsx",
+      "sha256": "A7F32400641678C00FDC98264D706FA5C8501C00A70C05C1D650CF3C60B8AC9F",
+      "size_bytes": 13890
+    },
+    {
+      "crc32": "57390247",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T000.xlsx",
+      "sha256": "ED307ED4FC0CEADFAF8C53CBDB0E25C3FD52BE8EF2D7D56A371360653C300DE6",
+      "size_bytes": 13939
+    },
+    {
+      "crc32": "2EEAFF64",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T048.xlsx",
+      "sha256": "6DAC0738C04FB954759E97C31FE4936E6A36776086775C97BFE5D5DC03082014",
+      "size_bytes": 13915
+    },
+    {
+      "crc32": "1EE497B7",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T185.xlsx",
+      "sha256": "831D284B7BAB29A326AD2B6AB93096A609C65161CE8B5B37121A86AE0D29BFA2",
+      "size_bytes": 13915
+    },
+    {
+      "crc32": "A2CFEE22",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T348.xlsx",
+      "sha256": "BCC7648BD619911A74FBD0186FBB97F8C7534C57E2D98304F4DD6C856BCD5DF3",
+      "size_bytes": 13902
+    },
+    {
+      "crc32": "D4E40E96",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T515.xlsx",
+      "sha256": "D3DC3B7D2AA9810AFAC09E616E08059D223DF11715AAC25237146F8C9A33B5E3",
+      "size_bytes": 13917
+    },
+    {
+      "crc32": "F7CA3D30",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T658.xlsx",
+      "sha256": "73DE254DC3966BBEE0BF4B62F794A3D77C39139CC699709C134676706F6B1CDD",
+      "size_bytes": 13916
+    },
+    {
+      "crc32": "008C3082",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T823.xlsx",
+      "sha256": "C40B01BE5C2E1D4BF620A3400009ABC745158472E21C327A20D80E190BCBD0EA",
+      "size_bytes": 13905
+    },
+    {
+      "crc32": "E076873F",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS45A_postpola_T991.xlsx",
+      "sha256": "5058FAE281505B5BF24ADDACC13D7F111ADF3CD371EB1731CD9E08F687817E36",
+      "size_bytes": 13895
+    },
+    {
+      "crc32": "E9D550D4",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T000.xlsx",
+      "sha256": "E55C9E270E543725F9E1CED20FFDFFA65B809BC9936A151BF880A2ACAA30651D",
+      "size_bytes": 13913
+    },
+    {
+      "crc32": "F2CDB197",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T048.xlsx",
+      "sha256": "568387A5C33B4C271C0A06D256973B8CE1B73F7B9468300B3329DC73E1A332A6",
+      "size_bytes": 13945
+    },
+    {
+      "crc32": "3281AC30",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T185.xlsx",
+      "sha256": "89620894174BE9100617E252EAB0E6ED45F3DB8853BFB20A3B94C82B9E131FD7",
+      "size_bytes": 13907
+    },
+    {
+      "crc32": "2C582772",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T348.xlsx",
+      "sha256": "DDE34C5E9A35E2C6273A040D672B668D2212157F48F9452C4EE2F79744C7F77A",
+      "size_bytes": 13946
+    },
+    {
+      "crc32": "FAC9524F",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T515.xlsx",
+      "sha256": "38378BADEA0392D325B67C3C84C28AA4DB723E4BF56C1ECE26F4859CE385E186",
+      "size_bytes": 13941
+    },
+    {
+      "crc32": "912C4C3E",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T658.xlsx",
+      "sha256": "76FD46E801AD7508914C4C64444219AEC9B321859513E125FE367EA04741FD50",
+      "size_bytes": 13929
+    },
+    {
+      "crc32": "08F692FB",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T823.xlsx",
+      "sha256": "3F64D46B37E9851D51E2CF79CB61DC5F4ED4593FA3A0406D06BEAC1C8B7D725E",
+      "size_bytes": 13944
+    },
+    {
+      "crc32": "B8CA016E",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_postpola_T991.xlsx",
+      "sha256": "36C7F33189C965BEAF353D950DA7F6D0366CB3F5DE6070D68EC15D9610CB40B6",
+      "size_bytes": 13886
+    },
+    {
+      "crc32": "DF86CA59",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T048.xlsx",
+      "sha256": "11651B4EE5A275ABA926CD1129B841137B117EF5CD8740CF6AD42B3C807D4FB8",
+      "size_bytes": 13922
+    },
+    {
+      "crc32": "11B8F6CE",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T185.xlsx",
+      "sha256": "80F432AEE584067C68873E690B5F861E0D95D94BEBE07E88BB67598974F7B0FC",
+      "size_bytes": 13895
+    },
+    {
+      "crc32": "A11EF59C",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T348.xlsx",
+      "sha256": "13067BB4B5EC34D4681ED87F50CDB2EB4D262064E664D9727CDF8DB20F4C24ED",
+      "size_bytes": 13931
+    },
+    {
+      "crc32": "A251D23A",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T515.xlsx",
+      "sha256": "D623649BC7EB89A57D78D7B0F7BA33A2AEDE224FC297112DA1732478399687F3",
+      "size_bytes": 13944
+    },
+    {
+      "crc32": "30C5E15B",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T658.xlsx",
+      "sha256": "D736DEE6E29A50B168258BC7849A17E596F7D99530CA5D70A104A6690CD24B56",
+      "size_bytes": 13914
+    },
+    {
+      "crc32": "2F34BAED",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T823.xlsx",
+      "sha256": "5187B7BF30342DB709EB829636B7076464DF34A61587C02FD5632B9AF7DD91CB",
+      "size_bytes": 13944
+    },
+    {
+      "crc32": "670A0261",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_EIS70A_prepola_T991.xlsx",
+      "sha256": "EDAE8B1A03FB87520D059E84FD3208092512F06DF864BF6EB5BDF1682D5C8244",
+      "size_bytes": 13921
+    },
+    {
+      "crc32": "4AC4CE10",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T000.xlsx",
+      "sha256": "012B243D784FB9A949F47999CDC6B4974BFAD27EFAFB04899ADC3FE98F70D377",
+      "size_bytes": 240185
+    },
+    {
+      "crc32": "E1200915",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T048.xlsx",
+      "sha256": "98A61DB4B2FA9734E06A6B8BD73E57B385FF1B8CED699F165B4308BFB446C3EE",
+      "size_bytes": 248757
+    },
+    {
+      "crc32": "8CBCF79D",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T185.xlsx",
+      "sha256": "E56FB9525F3587BD45EEC880E0BCF30BFD531BA832215BC432D39FA45616F1D4",
+      "size_bytes": 252427
+    },
+    {
+      "crc32": "332A642D",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T348.xlsx",
+      "sha256": "CB483AD9C88EF39DE7D5FBBE9E76AB858C3D2BAF06059308D585367D55D361C5",
+      "size_bytes": 282457
+    },
+    {
+      "crc32": "913D440C",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T515.xlsx",
+      "sha256": "D2333C42E660D7A459EFDF054C9548F0E3EF44442293061E69F0883B0BF6DCF1",
+      "size_bytes": 271964
+    },
+    {
+      "crc32": "102DA167",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T658.xlsx",
+      "sha256": "B1C034C52DFFD252C1132E2B24E479028BFE0D298FAFD1EA44378E90F0F88060",
+      "size_bytes": 301363
+    },
+    {
+      "crc32": "E5197AD2",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T823.xlsx",
+      "sha256": "219C2DE5A66EDF2F475292558FD62C45B9CB7ED0F0795E3FFBD2C0C0F29CEC77",
+      "size_bytes": 292853
+    },
+    {
+      "crc32": "8BD2ADA5",
+      "path": "FC1_FC2_Excel/FC1_Without_Ripples_Excel/FC1_Pola_T991.xlsx",
+      "sha256": "4D69A1B5EE4D5E1CA36CBA405F556AFC97A0107160543B8A2D152B3632E494A5",
+      "size_bytes": 305287
+    }
+  ],
+  "research_anchor_comparison": {
+    "basis": "Eight expected FC1 polarization filenames; positional 8-column schema; five cell-voltage columns; descending recorded ramps; recorded maximum current density approximately 1.003 A/cm².",
+    "note": "Actual canonical counts and extrema are recorded above; no mirror hash is used.",
+    "status": "MATCHES_DOCUMENTED_STRUCTURE"
+  },
+  "schema_version": 1
+}

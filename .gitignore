@@ -1,0 +1,77 @@
+# Canonical and derived datasets: obtain separately; never commit by default.
+data/raw/*
+data/extracted/*
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+!data/raw/README.md
+!data/extracted/README.md
+
+# Generated analyses and reports
+outputs/
+reports/
+artifacts/
+tmp/
+temp/
+*.log
+
+# Python environments, bytecode and packaging
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.python-version
+__pypackages__/
+
+# Test, lint, type-check and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit*.xml
+.hypothesis/
+
+# Notebook and browser/report caches
+.ipynb_checkpoints/
+.cache/
+playwright-report/
+test-results/
+
+# Local metadata and configuration
+config/*.local.yaml
+config/*.local.yml
+config/report_metadata.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.yaml
+secrets*.yml
+
+# Editors and operating systems
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.bak
+*.swp

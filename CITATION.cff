@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "PEMFC Test-Data Workbench"
+type: software
+version: 0.1.0
+authors:
+  - given-names: "Vadiraja"
+    family-names: "Ramasesh"
+    alias: "VadirajRamasesh"
+    website: "https://github.com/VadirajRamasesh"
+abstract: >-
+  Public-data engineering demonstrator for reproducible PEMFC polarization-curve
+  parsing, baseline comparison, semi-empirical fitting, conditional fit uncertainty,
+  user-declared workflow classification, and technical reporting.
+keywords:
+  - PEMFC
+  - fuel cell
+  - polarization curve
+  - engineering data
+  - uncertainty analysis
+references:
+  - type: dataset
+    title: "IEEE PHM Data Challenge 2014"
+    authors:
+      - family-names: "Harel"
+        given-names: "Fabien"
+    publisher:
+      name: "dataUBFC"
+    doi: "10.25666/DATAUBFC-2021-07-19"

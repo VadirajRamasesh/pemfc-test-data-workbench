@@ -1,0 +1,34 @@
+schema_version: 1
+
+declaration:
+  status: USER_INPUT_REQUIRED
+  declared_by: null
+  declared_at: null
+  purpose: demonstration_only
+  source_note: null
+
+diagnostic_voltage_abs_tolerance_mV_per_cell:
+  "0.1_A_per_cm2": null
+  "0.8_A_per_cm2": null
+
+fit_quality:
+  max_rmse_mV_per_cell: null
+
+parameter_drift_abs_tolerance_percent:
+  E_star: null
+  R: null
+
+verdict_sensitivity_cases:
+  - name: null
+    diagnostic_voltage_abs_tolerance_mV_per_cell:
+      "0.1_A_per_cm2": null
+      "0.8_A_per_cm2": null
+  - name: null
+    diagnostic_voltage_abs_tolerance_mV_per_cell:
+      "0.1_A_per_cm2": null
+      "0.8_A_per_cm2": null
+  - name: null
+    diagnostic_voltage_abs_tolerance_mV_per_cell:
+      "0.1_A_per_cm2": null
+      "0.8_A_per_cm2": null
+

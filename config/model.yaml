@@ -1,0 +1,21 @@
+schema_version: 1
+model_name: approved_sem_empirical_polarization_model
+equation: "V_cell = E_star - A*ln(j) - R*j + B*ln(1 - j/j_L)"
+fixed:
+  A_V: 0.026
+  B_V: 0.01
+  j_L_A_per_cm2: 1.4
+  N_cells: 5
+fitted:
+  - E_star_V
+  - R_ohm_cm2
+fit_domain_A_per_cm2:
+  lower_exclusive: 0.02
+  upper_inclusive: 1.0
+bounds:
+  E_star_V: [0.7, 1.2]
+  R_ohm_cm2: [0.01, 0.5]
+sensitivity:
+  A_V: [0.017, 0.026, 0.035]
+  j_L_A_per_cm2: [1.3, 1.4, 1.8]
+

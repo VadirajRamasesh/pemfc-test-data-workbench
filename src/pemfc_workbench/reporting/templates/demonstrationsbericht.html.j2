@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>PEMFC Test-Data Workbench — Demonstrationsbericht</title>
+  <style>{{ inline_css }}</style>
+</head>
+<body>
+  <section class="cover">
+    <h1>PEMFC Test-Data Workbench</h1>
+    <div class="subtitle">Demonstrationsbericht auf Grundlage eines öffentlichen Forschungsdatensatzes</div>
+    <div class="badge">IEEE PHM Data Challenge 2014 · FC1 · öffentliche Messdaten</div>
+    <div class="disclaimer">
+      „Demonstrationsbericht auf Grundlage eines öffentlichen Forschungsdatensatzes (IEEE PHM Data Challenge 2014, FCLAB/FEMTO-ST, DOI 10.25666/DATAUBFC-2021-07-19). Kein realer FAT-/SAT-/Abnahmebericht. Alle Bewertungen erfolgen ausschließlich anhand benutzerdefinierter Toleranzen zu Demonstrationszwecken."
+    </div>
+    <table>
+      <tr><th>Datengrundlage</th><td>IEEE PHM 2014, FC1, kanonische DOI-Quelle</td></tr>
+      <tr><th>DOI</th><td>10.25666/DATAUBFC-2021-07-19</td></tr>
+      <tr><th>Archiv-SHA-256</th><td><code>{{ provenance.archive.sha256 }}</code></td></tr>
+      <tr><th>Werkzeugversion</th><td>{{ tool_version }}</td></tr>
+      <tr><th>Erzeugt</th><td>{{ generated_at_utc }}</td></tr>
+    </table>
+    {% if overall_status == "NO VERDICT — USER INPUT REQUIRED" %}
+      <div class="no-verdict">KEINE BEWERTUNG - BENUTZEREINGABE ERFORDERLICH</div>
+      <p>Es wurden keine benutzerdefinierten Demonstrationstoleranzen bereitgestellt. Daher wird keine PASS-/WARNING-/INVESTIGATE-Klassifikation erzeugt.</p>
+    {% endif %}
+  </section>
+
+  <h2>1. Auftrag, Einordnung und Umfang</h2>
+  <p>Die Polarisationskurve bei t = 0 h dient als Basisreferenzkurve, analog zu einer Abnahmereferenz im realen Inbetriebnahmeprozess. Der Datensatz stammt aus einem wissenschaftlichen Dauerversuch, nicht aus einer FAT- oder SAT-Abnahme.</p>
+  <p>Erstellt ausschließlich auf Grundlage öffentlich zugänglicher wissenschaftlicher Literatur, öffentlicher Prüfprotokolle und eines öffentlichen Forschungsdatensatzes. Es wurden keine proprietären oder vertraulichen Unternehmens-, Kunden-, Marine- oder Unterseebootinformationen verwendet. Das Werkzeug enthält keine Sicherheitsfunktionen und führt keine Sicherheitsanalyse durch; reale Wasserstoffanlagen erfordern eigenständige, zertifizierte Sicherheitssysteme.</p>
+  <div class="notice">
+    <strong>Keine Zertifizierung:</strong> Diese Bewertungen sind Workflow-Klassifikationen einer Demonstration. Sie sind keine Zertifizierung, keine Sicherheitsbewertung und keine Aussage über eine reale Anlage.
+  </div>
+  <p>Der Umfang ist auf Polarisationsdaten, zwei gemessene Diagnoseorte, ein festgelegtes Kurvenmodell, Fit-Güte, bedingte Fit-Unsicherheit und benutzerdefinierte Demonstrationstoleranzen begrenzt.</p>
+
+  <h2>2. Datengrundlage und Parser-QA</h2>
+  <p>Die Produktionsdaten wurden aus dem kanonischen ZIP der DOI-Quelle gewonnen. GitHub-Spiegel wurden nicht als Produktionsquelle verwendet. Rohdaten und extrahierte Dateien sind nicht Bestandteil des Projekt-Repositorys.</p>
+  <table>
+    <tr><th>Erwerbsweg</th><td>{% if provenance.acquisition_method == "automated_canonical_doi_download" %}Automatischer Download über die kanonische DOI-Quelle{% elif provenance.acquisition_method == "manual_canonical_browser_download" %}Manueller Browser-Download über die kanonische DOI-Quelle{% elif provenance.acquisition_method == "software_verification_fixture" %}Software-Verifikationsdatensatz{% else %}{{ provenance.acquisition_method }}{% endif %}</td></tr>
+    <tr><th>Archivdatei</th><td>{{ provenance.archive.filename }}</td></tr>
+    <tr><th>Archivgröße</th><td>{{ provenance.archive.size_bytes }} Byte</td></tr>
+    <tr><th>Dateien im ZIP</th><td>{{ provenance.archive.total_file_members }}</td></tr>
+    <tr><th>FC1-Dateien</th><td>{{ provenance.archive.fc1_file_members }}</td></tr>
+    <tr><th>FC1-Inventar</th><td>{{ provenance.fc1_inventory.polarization_files }} Polarisation · {{ provenance.fc1_inventory.ageing_files }} Alterung · {{ provenance.fc1_inventory.eis_files }} EIS (nur inventarisiert)</td></tr>
+  </table>
+  <table>
+    <thead>
+      <tr><th>Datei</th><th>Zeit [h]</th><th>Datenzeilen</th><th>Richtung</th><th>J min</th><th>J max</th><th>max |Ustack−ΣUi|</th></tr>
+    </thead>
+    <tbody>
+      {% for row in parser_qa %}
+      <tr>
+        <td>{{ row.filename }}</td><td class="number">{{ row.characterization_h }}</td>
+        <td class="number">{{ row.parsed_data_rows }}</td><td>{% if row.raw_direction == "descending" %}absteigend (von 1 bis 0 A/cm²){% elif row.raw_direction == "ascending" %}aufsteigend (von 0 bis 1 A/cm²){% else %}{{ row.raw_direction }}{% endif %}</td>
+        <td class="number">{{ "%.5f"|format(row.j_min_A_per_cm2) }}</td>
+        <td class="number">{{ "%.5f"|format(row.j_max_A_per_cm2) }}</td>
+        <td class="number">{{ "%.4f V"|format(row.stack_sum_abs_error_max_V) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="small">Kennzeichnung: U1…U5, Ustack, I und J sind öffentliche Messdaten. Ustack/5, Interpolationen, Fits, Residuen und Tabellenwerte sind berechnete Daten. Der Parser arbeitet positionsbasiert und prüft die Header zusätzlich mojibake-tolerant.</p>
+  <p>Die JRC-Diagnoseorte werden nur als Berichtsvokabular verwendet. JRC-Stabilisierungs- und Wiederholbarkeitskriterien für galvanostatische Einzelzell-Dwellpunkte werden nicht auf diese kontinuierlichen Rampen angewendet.</p>
+  <div class="figure"><img alt="Polarisationskurven" src="data:image/png;base64,{{ figures.curves }}"></div>
+
+  <h2>3. Basisreferenz und gemessene Diagnosepunkte</h2>
+  <p>Die Werte bei 0,1 und 0,8 A/cm² werden linear zwischen den unmittelbar benachbarten Messpunkten von Ustack/5 interpoliert. Es werden keine Modellwerte und keine Extrapolation verwendet. 1,8 A/cm² ist für diesen Datensatz nicht verfügbar.</p>
+  <table>
+    <thead><tr><th>Zeit [h]</th><th>j [A/cm²]</th><th>T000 [V/Zelle]</th><th>Später [V/Zelle]</th><th>ΔV [mV/Zelle]</th></tr></thead>
+    <tbody>
+      {% for row in comparisons %}
+      <tr>
+        <td class="number">{{ row.characterization_h }}</td>
+        <td class="number">{{ "%.1f"|format(row.target_j_A_per_cm2) }}</td>
+        <td class="number">{{ "%.6f"|format(row.baseline_voltage_V_per_cell) }}</td>
+        <td class="number">{{ "%.6f"|format(row.later_voltage_V_per_cell) }}</td>
+        <td class="number">{{ "%+.3f"|format(row.delta_mV_per_cell) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="figure"><img alt="Diagnosepunkt-Abweichungen" src="data:image/png;base64,{{ figures.diagnostics }}"></div>
+
+  <h2>4. Ein freigegebenes Modell und Fit-Güte</h2>
+  <pre>V_cell(j) = E_star - A·ln(j) - R·j + B·ln(1 - j/j_L)
+V_stack   = 5 · V_cell</pre>
+  <p><strong>Fest:</strong> A = 0,026 V; B = 0,01 V; j_L = 1,4 A/cm²; N = 5. <strong>Angepasst:</strong> E_star [V] und R [Ω·cm²]. Der Fitbereich ist j &gt; 0,02 und j ≤ 1,0 A/cm².</p>
+  <p>E_star ist ein effektiver Fitparameter und weder Nernst-Spannung noch Leerlaufspannung. R ist ein effektiver flächenspezifischer ohmscher Kurvenparameter und nicht automatisch ein Membranwiderstand.</p>
+  <p>Die angepassten Parameter sind effektive Kurvenparameter dieses Rampenprotokolls. Eine eindeutige Zuordnung zu einzelnen physikalischen Komponenten ist aus Polarisationskurven allein nicht möglich; Parameterverschiebungen werden daher nur als „konsistent mit“ Verhaltensklassen berichtet.</p>
+  <table>
+    <thead><tr><th>Zeit</th><th>E_star [V]</th><th>bed. lin. Fit-KI (95 %)</th><th>R [Ω·cm²]</th><th>bed. lin. Fit-KI (95 %)</th><th>corr(E_star,R)</th><th>RMSE [mV/Zelle]</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for row in fits %}
+      <tr>
+        <td class="number">{{ row.characterization_h }}</td>
+        <td class="number">{{ "%.6f"|format(row.E_star_V) }}</td>
+        <td class="number">{% if row.E_star_conditional_linearized_fit_CI95_V %}[{{ "%.6f"|format(row.E_star_conditional_linearized_fit_CI95_V[0]) }}, {{ "%.6f"|format(row.E_star_conditional_linearized_fit_CI95_V[1]) }}]{% else %}nicht bestimmbar{% endif %}</td>
+        <td class="number">{{ "%.6f"|format(row.R_ohm_cm2) }}</td>
+        <td class="number">{% if row.R_conditional_linearized_fit_CI95_ohm_cm2 %}[{{ "%.6f"|format(row.R_conditional_linearized_fit_CI95_ohm_cm2[0]) }}, {{ "%.6f"|format(row.R_conditional_linearized_fit_CI95_ohm_cm2[1]) }}]{% else %}nicht bestimmbar{% endif %}</td>
+        <td class="number">{% if row.correlation %}{{ "%.5f"|format(row.correlation[0][1]) }}{% else %}nicht verfügbar{% endif %}</td>
+        <td class="number">{{ "%.3f"|format(row.rmse_mV_per_cell) }}</td>
+        <td>{% if row.fit_invalid %}Fit ungültig{% elif row.fit_quality_warning %}Warnung zur Fit-Güte{% else %}numerisch gültig{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="notice">
+    <strong>Bedingte linearisierte Fit-Konfidenzintervalle:</strong>
+    Die Rampenmessungen sind zeitlich korreliert. Ein punktweises Messunsicherheitsmodell liegt nicht vor. Die dargestellten Intervalle sind daher bedingte linearisierte Fit-Konfidenzintervalle und keine vollständige experimentelle oder GUM-konforme Messunsicherheit. Ein numerisch enges Intervall begründet keine physikalische Gewissheit.
+  </div>
+  <div class="figure"><img alt="Fit-Residuen" src="data:image/png;base64,{{ figures.residuals }}"></div>
+
+  <h3>Sensitivität der deklarierten Festwerte</h3>
+  <p>Diese Varianten verwenden dieselbe Modellarchitektur. j_L bleibt jeweils ein deklarierter Festwert und ist kein Fit-Ergebnis. Eine Auswertung bei 1,8 A/cm² findet nicht statt. Die durch Schrägstriche getrennten Workflow-Klassifikationen treten bei verschiedenen Charakterisierungszeitpunkten auf; sie sind keine gleichzeitigen Klassifikationen.</p>
+  <table>
+    <thead><tr><th>Variierter Festwert</th><th>Wert</th><th>E_star-Bereich [V]</th><th>R-Bereich [Ω·cm²]</th><th>RMSE-Bereich [mV/Zelle]</th><th>Ungültige Fits</th><th>Beobachtete Workflow-Klassifikationen über T048-T991</th></tr></thead>
+    <tbody>
+      {% for row in model_sensitivity %}
+      <tr><td>{% if row.varied_parameter == "A_V" %}A [V]{% elif row.varied_parameter == "j_L_A_per_cm2" %}j_L [A/cm²]{% else %}{{ row.varied_parameter }}{% endif %}</td><td class="number">{{ row.varied_value }}</td><td class="number">{{ "%.6f - %.6f"|format(row.E_star_min_V, row.E_star_max_V) }}</td><td class="number">{{ "%.6f - %.6f"|format(row.R_min_ohm_cm2, row.R_max_ohm_cm2) }}</td><td class="number">{{ "%.3f - %.3f"|format(row.rmse_min_mV_per_cell, row.rmse_max_mV_per_cell) }}</td><td class="number">{{ row.invalid_fit_count }}</td><td>{{ row.classification }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>5. Benutzerdefinierte Demonstrationstoleranzen</h2>
+  {% if not tolerance_input_ready %}
+    <div class="no-verdict">KEINE BEWERTUNG - BENUTZEREINGABE ERFORDERLICH</div>
+    <p>Fehlende Eingaben:</p><ul>{% for field in tolerance_missing_fields %}<li><code>{{ field }}</code></li>{% endfor %}</ul>
+    <p>Es werden keine Beispielwerte ergänzt und keine Klassifikationen erzeugt.</p>
+  {% else %}
+    <div class="tolerance-disclaimer">
+      <strong>Benutzerdefinierte Demonstrationskriterien:</strong>
+      Die verwendeten Kriterien sind ausdrücklich deklarierte Demonstrationswerte. Sie stellen keine FAT-, SAT-, Industrie-, Hersteller-, Marine-, Zertifizierungs- oder Sicherheitsgrenzwerte dar.
+    </div>
+    <table>
+      <tr><th>Deklariert durch</th><td>{% if tolerance_declaration.declared_by == "human project owner" %}Menschlicher Projektverantwortlicher{% else %}{{ tolerance_declaration.declared_by }}{% endif %}</td></tr>
+      <tr><th>Deklarationsdatum</th><td>{{ tolerance_declaration.declared_at }}</td></tr>
+      <tr><th>Zweck</th><td>{% if tolerance_declaration.purpose == "public-dataset workflow demonstration" %}Demonstration des Auswertungsablaufs mit einem öffentlichen Datensatz{% else %}{{ tolerance_declaration.purpose }}{% endif %}</td></tr>
+      <tr><th>Provenienznotiz</th><td>{% if tolerance_declaration.source_note %}{{ tolerance_declaration.source_note }}{% else %}nicht angegeben{% endif %}</td></tr>
+    </table>
+    <table>
+      <thead><tr><th>Deklariertes Kriterium</th><th>Nominaler Demonstrationsgrenzwert</th></tr></thead>
+      <tbody>
+        <tr><td>|ΔV| bei 0,1 A/cm²</td><td class="number">{{ "%.1f"|format(tolerance_declaration.tau_0_1_mV) }} mV/Zelle</td></tr>
+        <tr><td>|ΔV| bei 0,8 A/cm²</td><td class="number">{{ "%.1f"|format(tolerance_declaration.tau_0_8_mV) }} mV/Zelle</td></tr>
+        <tr><td>Fit-Güte RMSE</td><td class="number">{{ "%.1f"|format(tolerance_declaration.fit_quality_max_rmse_mV) }} mV/Zelle</td></tr>
+        <tr><td>|ΔE_star| gegenüber T000</td><td class="number">{{ "%.1f"|format(tolerance_declaration.E_star_drift_abs_percent) }} %</td></tr>
+        <tr><td>|ΔR| gegenüber T000</td><td class="number">{{ "%.1f"|format(tolerance_declaration.R_drift_abs_percent) }} %</td></tr>
+      </tbody>
+    </table>
+    <h3>Provenienz der deklarierten Kriterien</h3>
+    <p>Die Kriterien werden von der Benutzerin oder dem Benutzer bereitgestellt und mit ihrer Provenienznotiz dokumentiert. Das Werkzeug liefert keine voreingestellten Industrie- oder Abnahmegrenzwerte und validiert kein Abnahmekriterium.</p>
+  {% endif %}
+
+  <h2>6. Demonstrationsklassifikation</h2>
+  {% if tolerance_input_ready %}
+    <table class="classification-detail">
+      <thead><tr><th>Zeit</th><th>Spannungsabweichungen</th><th>Parameterdrift</th><th>Fit-Güte</th><th>Klassifikation</th><th>Begründung</th></tr></thead>
+      <tbody>
+      {% for row in verdict_details %}
+        <tr>
+          <td class="number">T{{ "%03d"|format(row.characterization_h) }}</td>
+          <td class="number">
+            0,1: {{ "%+.3f"|format(row.delta_0_1_mV_per_cell) }} mV;<br>|ΔV| {{ ">" if row.delta_0_1_exceeded else "≤" }} {{ "%.1f"|format(tolerance_declaration.tau_0_1_mV) }}<br>
+            0,8: {{ "%+.3f"|format(row.delta_0_8_mV_per_cell) }} mV;<br>|ΔV| {{ ">" if row.delta_0_8_exceeded else "≤" }} {{ "%.1f"|format(tolerance_declaration.tau_0_8_mV) }}
+          </td>
+          <td class="number">
+            |ΔE_star| {{ "%.3f"|format(row.abs_E_star_drift_percent) }} % {{ ">" if row.E_star_drift_exceeded else "≤" }} {{ "%.1f"|format(tolerance_declaration.E_star_drift_abs_percent) }} %<br>
+            |ΔR| {{ "%.3f"|format(row.abs_R_drift_percent) }} % {{ ">" if row.R_drift_exceeded else "≤" }} {{ "%.1f"|format(tolerance_declaration.R_drift_abs_percent) }} %
+          </td>
+          <td class="number">{{ "%.3f"|format(row.rmse_mV_per_cell) }} {{ ">" if row.rmse_exceeded else "≤" }} {{ "%.1f"|format(tolerance_declaration.fit_quality_max_rmse_mV) }} mV/Zelle</td>
+          <td class="verdict verdict-{{ row.verdict|lower }}">{{ row.verdict }}</td>
+          <td>{{ row.reasons|join(" ") }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Toleranz-Sensitivitätsanalyse</h3>
+    <p>STRICT, NOMINAL und LENIENT werden mit derselben unveränderten Klassifikationslogik ausgewertet. Die Gegenüberstellung macht sichtbar, dass die Workflow-Klassifikation von der ausdrücklich deklarierten Toleranz abhängt. Sie ist keine Validierung eines Abnahmekriteriums.</p>
+    <table class="sensitivity-matrix">
+      <thead>
+        <tr><th>Zeit</th>{% for case in tolerance_cases %}<th>{{ case.name }}<br><span class="small">τ0,1={{ case.tau_0_1_mV }} · τ0,8={{ case.tau_0_8_mV }} mV</span></th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+      {% for row in tolerance_sensitivity_matrix %}
+        <tr><td class="number">T{{ "%03d"|format(row.characterization_h) }}</td>{% for result in row.results %}<td class="verdict verdict-{{ result.verdict|lower }}">{{ result.verdict }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="no-verdict">KEINE BEWERTUNG - BENUTZEREINGABE ERFORDERLICH</div>
+  {% endif %}
+  <div class="notice">Diese Bewertungen sind Workflow-Klassifikationen einer Demonstration. Sie sind keine Zertifizierung, keine Sicherheitsbewertung und keine Aussage über eine reale Anlage.</div>
+
+  <h2>7. Grenzen und Nachvollziehbarkeit</h2>
+  <ul>
+    <li>Die Messungen sind kontinuierliche 1000-s-Rampen und keine stabilisierten Dwellpunkte.</li>
+    <li>Temperatur, Druck und Feuchte während der einzelnen Rampen sind nicht als Spalten vorhanden und werden nicht erfunden.</li>
+    <li>Der Modellfit erlaubt keine eindeutige Zuordnung einer Parameteränderung zu einem physikalischen Fehler.</li>
+    <li>Eine unabhängige Modellvalidierung war im Rahmen dieses Demonstrators nicht möglich.</li>
+    <li>Es werden weder EIS noch Degradations-, RUL-, ML-, Digital-Twin- oder Sicherheitsfunktionen ausgeführt.</li>
+  </ul>
+  <p class="small">Maschinenlesbare Ergebnis- und Provenienzdateien werden gemeinsam mit HTML und PDF ausgegeben. Gleichungen, Regeln, Code, Tests und Ausgaben sind in der Projektdokumentation zur Nachvollziehbarkeit verknüpft.</p>
+</body>
+</html>
