@@ -65,7 +65,7 @@ The included provenance manifest records archive inventory and member hashes wit
 For current density `j` in `A/cm²`:
 
 ```text
-V_cell(j) = E_star - A*ln(j) - R*j + B*ln(1 - j/j_L)
+V cell(j) = E_star - A*ln(j) - R*j + B*ln(1 - j/j_L)
 V_stack   = N * V_cell
 ```
 
